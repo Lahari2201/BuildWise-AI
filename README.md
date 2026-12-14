@@ -2,97 +2,126 @@
 
 ### From Empty Land to Intelligent Buildings
 
-**AI-Powered Construction Site Intelligence, Generative Building Design & 3D Construction Planning Platform (Vertical Slice MVP)**
+**AI-Powered Construction Site Intelligence, Generative Building Design & 3D Construction Planning Platform**
 
-> **Implementation status:** This workspace contains the working vertical-slice MVP of BuildWise AI: interactive map-based site selection, soil & terrain/drainage screening, parametric 3D building generation (Three.js), multi-design comparison, indicative BOQ cost estimation, regulatory checklist review, and downloadable planning reports. Predictions, cost figures, and 3D concepts are preliminary planning aids only and require qualified geotechnical, structural, and legal verification.
+## Project Overview
 
----
+BuildWise AI is an AI-powered construction planning platform designed to simplify preliminary site analysis, building design, cost estimation, and construction planning.
 
-## Implemented MVP Architecture
+It integrates geospatial analysis, soil assessment, drainage screening, parametric 3D building generation, and regulatory checklist review into a unified platform.
+
+## Key Features
+
+1. **Soil Analysis** – Analyzes soil parameters and uploaded soil reports.
+2. **Location Intelligence** – Provides site context and nearby infrastructure information.
+3. **Drainage Analysis** – Performs preliminary slope and drainage screening.
+4. **3D Building Generation** – Generates interactive conceptual building models.
+5. **Design Comparison** – Compares alternative building designs.
+6. **Cost Estimation** – Generates indicative construction cost estimates.
+7. **Compliance Assistant** – Reviews regulatory requirements through checklists.
+8. **Planning Reports** – Generates downloadable project planning reports.
+
+## Technology Stack
+
+| Component | Technologies |
+|---|---|
+| Frontend | React.js, JavaScript, HTML, CSS |
+| Backend | Python, FastAPI |
+| Database | SQLite, SQL |
+| 3D Visualization | Three.js |
+| Maps | Leaflet, OpenStreetMap |
+| Machine Learning | Scikit-learn |
+| API | REST API |
+
+## Project Structure
 
 ```text
-construction/
+BuildWise-AI/
 ├── backend/
-│   ├── main.py                  # FastAPI entry point + static frontend server
-│   ├── db.py                    # SQLite persistence layer
-│   ├── models/
-│   │   └── schemas.py           # Pydantic request/response contracts
+│   ├── api/
 │   ├── engines/
-│   │   ├── soil_engine.py       # Soil parameter & report parser + scikit-learn classifier
-│   │   ├── location_engine.py   # Site context, road/utility access & growth indicators
-│   │   ├── drainage_engine.py   # Slope, runoff & rainwater-harvesting screening
-│   │   ├── design_engine.py     # Parametric layout, structural grid, 3D geometry & variants
-│   │   ├── cost_engine.py       # Indicative BOQ & cost estimation engine
-│   │   ├── compliance_engine.py # Setback, FAR/FSI, parking & document checklist
-│   │   └── report_engine.py     # Unified HTML & Markdown planning report generator
-│   └── tests/
-│       └── test_api.py          # End-to-end API & engine test suite
-├── frontend/
-│   ├── index.html               # Single-page app shell (React 18 + Three.js + Leaflet)
-│   └── src/
-│       ├── App.js               # Main studio & dashboard orchestration
-│       ├── services/api.js      # Typed API client for FastAPI endpoints
-│       ├── maps/SiteMap.js      # Interactive Leaflet OpenStreetMap site & plot picker
-│       ├── threeD/BuildingViewer.js # Three.js parametric 3D building, terrain & utilities
-│       └── components/          # Panels for Site, Analysis, Cost, Compliance & Report
+│   ├── models/
+│   ├── tests/
+│   ├── main.py
+│   └── db.py
 ├── database/
-│   └── schema.sql               # Relational schema (SQLite / PostgreSQL-ready)
+│   └── schema.sql
+├── frontend/
+│   ├── index.html
+│   └── src/
 ├── sample_data/
-│   └── sample_soil_report.json  # Sample geotechnical upload payload
+│   └── sample_soil_report.json
+├── run_server.py
 └── README.md
 ```
 
----
+## Installation and Setup
 
-## Quick Start (Python 3.12)
+### Prerequisites
+- Python 3.12
+- Git
+- Web browser
 
-### 1. Run Backend + Web App
-From **any** directory (or inside `c:\Users\koush\Downloads\construction`):
+### Run the Application
 
-```powershell
-C:\Users\koush\AppData\Local\Programs\Python\Python312\python.exe c:\Users\koush\Downloads\construction\run_server.py
+1. Clone the repository:
+
+```bash
+git clone https://github.com/Lahari2201/BuildWise-AI.git
 ```
 
-Or with `uvicorn` directly:
+2. Navigate into the project:
 
-```powershell
-cd c:\Users\koush\Downloads\construction
-C:\Users\koush\AppData\Local\Programs\Python\Python312\python.exe -m uvicorn backend.main:app --reload --port 8000
+```bash
+cd BuildWise-AI
 ```
 
-Then open:
-- **BuildWise AI Studio:** http://127.0.0.1:8000
-- **Interactive API Docs:** http://127.0.0.1:8000/docs
+3. Install the required dependencies using your project's requirements file, if available:
 
-### 2. Run Automated Tests
-
-```powershell
-C:\Users\koush\AppData\Local\Programs\Python\Python312\python.exe -m unittest discover -s backend/tests -v
+```bash
+pip install -r requirements.txt
 ```
 
----
+4. Start the application:
 
-## Implemented API Endpoints
+```bash
+python run_server.py
+```
 
-| Endpoint | Function |
-|---|---|
-| `GET /api/health` | Health & engine status |
-| `POST /api/sites` | Create a site & project record |
-| `GET /api/sites` | List saved sites |
-| `POST /api/sites/analyze` | Run soil, location, drainage & suitability screening |
-| `POST /api/soil/upload` | Upload/parse soil report (`.json`, `.csv`, `.txt`) |
-| `GET /api/site/suitability` | Retrieve latest suitability summary for a site |
-| `POST /api/design/generate` | Generate residential/commercial/mixed-use design options |
-| `POST /api/model/generate` | Generate parametric 3D geometry & floor plans |
-| `PUT /api/model/update` | Update live building parameters & regenerate 3D geometry |
-| `POST /api/cost/estimate` | Compute indicative BOQ & construction cost estimate |
-| `POST /api/legal/analyze` | Evaluate setbacks, FSI/FAR, parking & compliance checklist |
-| `GET /api/reports/final` | Generate downloadable planning report (`json`, `md`, `html`) |
+5. Open the application in your browser:
 
----
+```text
+http://127.0.0.1:8000
+```
 
-## Important Engineering Limitations
+## API Documentation
 
-- Regional or default soil estimates **cannot** replace a site-specific geotechnical investigation.
-- Parametric 3D models are conceptual planning tools, **not** construction-ready drawings.
-- Structural member sizing, foundation depth, drainage design, and code compliance **must** be verified by licensed civil/structural engineers and local authorities.
+If the FastAPI server is running, access:
+
+```text
+http://127.0.0.1:8000/docs
+```
+
+## Project Limitations
+
+- Soil predictions are preliminary and require professional geotechnical verification.
+- Generated 3D models are conceptual, not construction-ready drawings.
+- Cost estimates are indicative and may vary according to location and material prices.
+- Structural design and regulatory compliance require qualified professional review.
+
+## Future Enhancements
+
+- Advanced AI-based soil prediction.
+- Generative architectural design.
+- BIM integration.
+- Improved construction progress monitoring.
+- Advanced cost prediction.
+- AI-powered document analysis.
+
+## Disclaimer
+
+BuildWise AI is intended for preliminary construction planning and decision support. It does not replace professional engineering assessments, approved architectural drawings, or statutory approvals.
+
+## Author
+
+Developed as an AI-powered construction planning project.
